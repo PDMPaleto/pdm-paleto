@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDM Paleto — Concessionnaire</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-pdm">PDM</span>
+        <span class="logo-sep">|</span>
+        <span class="logo-paleto">PALETO</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#about">À propos</a>
+        <a href="#localisation">Localisation</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="employe.html" class="btn-employe">Espace Employé</a>
+      <button class="nav-burger" id="navBurger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#catalogue">Catalogue</a>
+      <a href="#about">À propos</a>
+      <a href="#localisation">Localisation</a>
+      <a href="#contact">Contact</a>
+      <a href="employe.html" class="btn-employe-mobile">Espace Employé</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Concessionnaire Officiel — Paleto Bay</p>
+      <h1 class="hero-title">PDM<br /><em>PALETO</em></h1>
+      <p class="hero-sub">L'excellence automobile au cœur de Paleto Bay.<br />Sedans, véhicules Cayo Perico & Sandy Shores.</p>
+      <a href="#catalogue" class="btn-primary">Voir le catalogue</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Défiler</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-bar">
+    <div class="stat"><span class="stat-num" data-target="3">0</span><span class="stat-label">Catégories</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num" id="statVehicles">0</span><span class="stat-label">Véhicules</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Service</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num">N°1</span><span class="stat-label">Paleto Bay</span></div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="catalogue" id="catalogue">
+    <div class="section-header">
+      <p class="section-eyebrow">Notre sélection</p>
+      <h2 class="section-title">Catalogue <em>Véhicules</em></h2>
+    </div>
+
+    <!-- Filtres catégories -->
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-cat="all">Tous</button>
+      <button class="cat-tab" data-cat="sedans">Sedans</button>
+      <button class="cat-tab" data-cat="cayo">Véhicules — Cayo Perico</button>
+      <button class="cat-tab" data-cat="sandy">Véhicules — Sandy Shores</button>
+    </div>
+
+    <div class="catalogue-grid" id="catalogueGrid">
+      <!-- Généré par JS -->
+    </div>
+
+    <div class="catalogue-empty" id="catalogueEmpty" style="display:none">
+      <p>Aucun véhicule dans cette catégorie pour le moment.<br/>
+      <a href="employe.html">Ajoutez-en via l'espace employé.</a></p>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-eyebrow">Qui sommes-nous</p>
+        <h2 class="section-title">PDM <em>Paleto</em></h2>
+        <p>Bienvenue chez <strong>PDM Paleto</strong>, le concessionnaire de référence de Paleto Bay. Nous proposons une sélection rigoureuse de véhicules pour tous les besoins — que vous soyez en ville, sur les routes de Sandy Shores ou dans les eaux de Cayo Perico.</p>
+        <p>Notre équipe de professionnels est à votre disposition pour vous conseiller et vous accompagner dans votre acquisition, avec des tarifs transparents et un service irréprochable.</p>
+        <ul class="about-list">
+          <li><span class="about-icon">◆</span> Véhicules vérifiés et garantis</li>
+          <li><span class="about-icon">◆</span> Prix compétitifs & négociables</li>
+          <li><span class="about-icon">◆</span> Livraison disponible</li>
+          <li><span class="about-icon">◆</span> Service après-vente réactif</li>
+        </ul>
+      </div>
+      <div class="about-deco">
+        <div class="about-deco-inner">
+          <div class="deco-line"></div>
+          <div class="deco-text">SINCE<br/><span>2024</span></div>
+          <div class="deco-badge">PDM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALISATION -->
+  <section class="localisation" id="localisation">
+    <div class="section-header">
+      <p class="section-eyebrow">Nous trouver</p>
+      <h2 class="section-title">Nos <em>Locaux</em></h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-img-wrap">
+        <div class="loc-img-placeholder">
+          <div class="loc-placeholder-inner">
+            <span class="loc-placeholder-icon">📍</span>
+            <p>Image du lieu</p>
+            <p class="loc-placeholder-hint">Remplacez cette zone par une image<br/>via l'espace employé</p>
+          </div>
+          <img src="" alt="Localisation PDM Paleto" class="loc-img" id="locImg" style="display:none" />
+        </div>
+      </div>
+      <div class="loc-info">
+        <div class="loc-block">
+          <h3>Adresse</h3>
+          <p id="locAdresse">Paleto Bay, Blaine County<br/>San Andreas</p>
+        </div>
+        <div class="loc-block">
+          <h3>Horaires</h3>
+          <p id="locHoraires">Lundi — Vendredi : 09h00 – 20h00<br/>Samedi : 10h00 – 18h00<br/>Dimanche : Sur rendez-vous</p>
+        </div>
+        <div class="loc-block">
+          <h3>Contact</h3>
+          <p id="locContact">Discord : <strong>PDM Paleto</strong><br/>En jeu : /appel PDM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <p class="section-eyebrow">Prendre contact</p>
+      <h2 class="section-title">Nous <em>Contacter</em></h2>
+    </div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon">💬</div>
+        <h3>Discord</h3>
+        <p id="contactDiscord">Rejoignez notre serveur Discord pour toute demande, acquisition ou information.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <h3>En jeu</h3>
+        <p id="contactIngame">Appelez-nous directement en jeu ou rendez-vous sur place à Paleto Bay.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📋</div>
+        <h3>Recrutement</h3>
+        <p id="contactRecrutement">Vous souhaitez rejoindre l'équipe PDM ? Contactez-nous via Discord.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-pdm">PDM</span>
+        <span class="logo-sep">|</span>
+        <span class="logo-paleto">PALETO</span>
+      </div>
+      <p class="footer-copy">© 2024 PDM Paleto — Tous droits réservés. Serveur FiveM.</p>
+      <a href="employe.html" class="footer-emp-link">Espace Employé</a>
+    </div>
+  </footer>
+
+  <!-- MODAL véhicule -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-img-wrap">
+        <img src="" alt="" id="modalImg" />
+      </div>
+      <div class="modal-info">
+        <p class="modal-cat" id="modalCat"></p>
+        <h2 class="modal-name" id="modalName"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

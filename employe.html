@@ -1,0 +1,187 @@
+/**
+ * PDM Paleto — Main site JS
+ */
+
+// ── NAVBAR SCROLL ──────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── MOBILE NAV BURGER ─────────────────────────────────────
+const navBurger = document.getElementById('navBurger');
+const navMobile = document.getElementById('navMobile');
+if (navBurger) {
+  navBurger.addEventListener('click', () => {
+    navMobile.classList.toggle('open');
+  });
+  navMobile.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navMobile.classList.remove('open'));
+  });
+}
+
+// ── LOAD DYNAMIC CONTENT ──────────────────────────────────
+
+function loadInfos() {
+  const infos = PDM.getInfos();
+  const h = document.querySelector('.hero-sub');
+  if (h && infos.slogan) h.textContent = infos.slogan + '\nSedans, véhicules Cayo Perico & Sandy Shores.';
+
+  const abt = document.querySelector('.about-text');
+  if (abt) {
+    const ps = abt.querySelectorAll('p');
+    if (ps[0] && infos.desc1) ps[0].innerHTML = infos.desc1.replace('PDM Paleto', '<strong>PDM Paleto</strong>');
+    if (ps[1] && infos.desc2) ps[1].textContent = infos.desc2;
+  }
+}
+
+function loadLoc() {
+  const loc = PDM.getLoc();
+  const adEl = document.getElementById('locAdresse');
+  const hoEl = document.getElementById('locHoraires');
+  const coEl = document.getElementById('locContact');
+  if (adEl) adEl.textContent = loc.adresse || '';
+  if (hoEl) hoEl.textContent = loc.horaires || '';
+  if (coEl) coEl.textContent = loc.contact || '';
+
+  const imgEl = document.getElementById('locImg');
+  const placeholder = document.querySelector('.loc-placeholder-inner');
+  if (imgEl && loc.imgUrl) {
+    imgEl.src = loc.imgUrl;
+    imgEl.style.display = 'block';
+    if (placeholder) placeholder.style.display = 'none';
+  }
+}
+
+function loadContacts() {
+  const c = PDM.getContacts();
+  const d = document.getElementById('contactDiscord');
+  const i = document.getElementById('contactIngame');
+  const r = document.getElementById('contactRecrutement');
+  if (d) d.textContent = c.discord || '';
+  if (i) i.textContent = c.ingame || '';
+  if (r) r.textContent = c.recrutement || '';
+}
+
+// ── CATALOGUE ────────────────────────────────────────────
+
+let currentFilter = 'all';
+
+function buildCatalogue(filter) {
+  currentFilter = filter;
+  const grid = document.getElementById('catalogueGrid');
+  const empty = document.getElementById('catalogueEmpty');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+  let vehicles = PDM.getVehicles();
+  if (filter !== 'all') vehicles = vehicles.filter(v => v.cat === filter);
+
+  if (vehicles.length === 0) {
+    grid.style.display = 'none';
+    if (empty) empty.style.display = 'block';
+    return;
+  }
+  grid.style.display = '';
+  if (empty) empty.style.display = 'none';
+
+  vehicles.forEach(v => {
+    const card = document.createElement('div');
+    card.className = 'vehicle-card';
+    card.innerHTML = `
+      <div class="card-img">
+        ${v.img
+          ? `<img src="${escHtml(v.img)}" alt="${escHtml(v.name)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'card-img-placeholder\\'><div class=\\'card-img-placeholder-icon\\'>🚗</div><span>Image indisponible</span></div>'" />`
+          : `<div class="card-img-placeholder"><div class="card-img-placeholder-icon">🚗</div><span>Aucune image</span></div>`
+        }
+        <div class="card-overlay"><span class="card-overlay-text">Voir le détail</span></div>
+      </div>
+      <div class="card-body">
+        <p class="card-cat">${escHtml(PDM.catLabel(v.cat))}</p>
+        <h3 class="card-name">${escHtml(v.name)}</h3>
+        <p class="card-price">${escHtml(v.price)}</p>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(v));
+    grid.appendChild(card);
+  });
+
+  // Update stat counter
+  const statVeh = document.getElementById('statVehicles');
+  if (statVeh) statVeh.textContent = PDM.getVehicles().length;
+}
+
+// ── CATEGORY TABS ─────────────────────────────────────────
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    buildCatalogue(tab.dataset.cat);
+  });
+});
+
+// ── MODAL ─────────────────────────────────────────────────
+function openModal(v) {
+  document.getElementById('modalCat').textContent = PDM.catLabel(v.cat);
+  document.getElementById('modalName').textContent = v.name;
+  document.getElementById('modalPrice').textContent = v.price;
+  document.getElementById('modalDesc').textContent = v.desc || '';
+  const img = document.getElementById('modalImg');
+  if (v.img) { img.src = v.img; img.style.display = 'block'; }
+  else img.style.display = 'none';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalClose')?.addEventListener('click', closeModal);
+document.getElementById('modalOverlay')?.addEventListener('click', e => {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── COUNTER ANIMATION ────────────────────────────────────
+function animateCounters() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    let cur = 0;
+    const step = Math.ceil(target / 30);
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur;
+      if (cur >= target) clearInterval(t);
+    }, 40);
+  });
+}
+
+// ── INTERSECTION OBSERVER ─────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      if (entry.target.classList.contains('stats-bar')) animateCounters();
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.stats-bar, .catalogue, .about, .localisation, .contact-section').forEach(el => {
+  observer.observe(el);
+});
+
+// ── UTILS ─────────────────────────────────────────────────
+function escHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str || '';
+  return d.innerHTML;
+}
+
+// ── INIT ──────────────────────────────────────────────────
+loadInfos();
+loadLoc();
+loadContacts();
+buildCatalogue('all');
+
+// Update vehicle count
+const statVeh = document.getElementById('statVehicles');
+if (statVeh) statVeh.textContent = PDM.getVehicles().length;

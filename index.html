@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDM Paleto — Espace Employé</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN SCREEN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-bg"></div>
+    <div class="login-box">
+      <div class="login-logo">
+        <span class="logo-pdm">PDM</span>
+        <span class="logo-sep">|</span>
+        <span class="logo-paleto">PALETO</span>
+      </div>
+      <p class="login-sub">Espace Employé</p>
+      <div class="login-form">
+        <div class="login-field">
+          <label>Identifiant</label>
+          <input type="text" id="loginUser" placeholder="Votre identifiant" autocomplete="username" />
+        </div>
+        <div class="login-field">
+          <label>Mot de passe</label>
+          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <p class="login-error" id="loginError"></p>
+        <button class="btn-primary" id="loginBtn">Se connecter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin-panel" id="adminPanel" style="display:none">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-pdm">PDM</span>
+        <span class="logo-sep">|</span>
+        <span class="logo-paleto">PALETO</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-item active" data-tab="vehicles">
+          <span class="sidebar-icon">🚗</span> Véhicules
+        </button>
+        <button class="sidebar-item" data-tab="infos">
+          <span class="sidebar-icon">🏢</span> Infos entreprise
+        </button>
+        <button class="sidebar-item" data-tab="localisation">
+          <span class="sidebar-icon">📍</span> Localisation
+        </button>
+        <button class="sidebar-item" data-tab="contacts">
+          <span class="sidebar-icon">💬</span> Contacts
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-view-site">← Voir le site</a>
+        <button class="sidebar-logout" id="logoutBtn">Déconnexion</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main">
+
+      <!-- TAB: VEHICLES -->
+      <div class="admin-tab active" id="tab-vehicles">
+        <div class="admin-tab-header">
+          <h1>Gestion des véhicules</h1>
+          <button class="btn-primary" id="btnAddVehicle">+ Ajouter un véhicule</button>
+        </div>
+
+        <!-- Formulaire ajout/édition -->
+        <div class="vehicle-form-wrap" id="vehicleFormWrap" style="display:none">
+          <div class="vehicle-form">
+            <h3 id="formTitle">Nouveau véhicule</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Nom du véhicule *</label>
+                <input type="text" id="vName" placeholder="ex: Sultan RS" />
+              </div>
+              <div class="form-field">
+                <label>Catégorie *</label>
+                <select id="vCat">
+                  <option value="sedans">Sedans</option>
+                  <option value="cayo">Véhicules — Cayo Perico</option>
+                  <option value="sandy">Véhicules — Sandy Shores</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Prix *</label>
+                <input type="text" id="vPrice" placeholder="ex: 45 000 $" />
+              </div>
+              <div class="form-field form-field-full">
+                <label>URL de l'image</label>
+                <input type="text" id="vImg" placeholder="https://... (lien direct vers une image)" />
+              </div>
+              <div class="form-field form-field-full">
+                <label>Description</label>
+                <textarea id="vDesc" placeholder="Description du véhicule, équipements, caractéristiques..." rows="3"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-secondary" id="btnCancelVehicle">Annuler</button>
+              <button class="btn-primary" id="btnSaveVehicle">Enregistrer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Liste véhicules par catégorie -->
+        <div class="admin-vehicles-list" id="adminVehiclesList"></div>
+      </div>
+
+      <!-- TAB: INFOS -->
+      <div class="admin-tab" id="tab-infos">
+        <div class="admin-tab-header">
+          <h1>Informations entreprise</h1>
+          <button class="btn-primary" id="btnSaveInfos">Enregistrer</button>
+        </div>
+        <div class="info-form">
+          <div class="form-field">
+            <label>Nom du concessionnaire</label>
+            <input type="text" id="infoNom" value="PDM Paleto" />
+          </div>
+          <div class="form-field">
+            <label>Slogan / sous-titre</label>
+            <input type="text" id="infoSlogan" value="L'excellence automobile au cœur de Paleto Bay." />
+          </div>
+          <div class="form-field form-field-full">
+            <label>Description (paragraphe 1)</label>
+            <textarea id="infoDesc1" rows="4">Bienvenue chez PDM Paleto, le concessionnaire de référence de Paleto Bay. Nous proposons une sélection rigoureuse de véhicules pour tous les besoins — que vous soyez en ville, sur les routes de Sandy Shores ou dans les eaux de Cayo Perico.</textarea>
+          </div>
+          <div class="form-field form-field-full">
+            <label>Description (paragraphe 2)</label>
+            <textarea id="infoDesc2" rows="4">Notre équipe de professionnels est à votre disposition pour vous conseiller et vous accompagner dans votre acquisition, avec des tarifs transparents et un service irréprochable.</textarea>
+          </div>
+          <p class="form-saved" id="infosSaved" style="display:none">✓ Informations sauvegardées</p>
+        </div>
+      </div>
+
+      <!-- TAB: LOCALISATION -->
+      <div class="admin-tab" id="tab-localisation">
+        <div class="admin-tab-header">
+          <h1>Localisation</h1>
+          <button class="btn-primary" id="btnSaveLoc">Enregistrer</button>
+        </div>
+        <div class="info-form">
+          <div class="form-field form-field-full">
+            <label>URL de l'image du lieu</label>
+            <input type="text" id="locImgUrl" placeholder="https://... (capture d'écran in-game, minimap, etc.)" />
+          </div>
+          <div class="form-field form-field-full">
+            <label>Adresse</label>
+            <textarea id="locAdresseEdit" rows="3">Paleto Bay, Blaine County
+San Andreas</textarea>
+          </div>
+          <div class="form-field form-field-full">
+            <label>Horaires</label>
+            <textarea id="locHorairesEdit" rows="4">Lundi — Vendredi : 09h00 – 20h00
+Samedi : 10h00 – 18h00
+Dimanche : Sur rendez-vous</textarea>
+          </div>
+          <div class="form-field form-field-full">
+            <label>Contact affiché</label>
+            <textarea id="locContactEdit" rows="3">Discord : PDM Paleto
+En jeu : /appel PDM</textarea>
+          </div>
+          <p class="form-saved" id="locSaved" style="display:none">✓ Localisation sauvegardée</p>
+        </div>
+      </div>
+
+      <!-- TAB: CONTACTS -->
+      <div class="admin-tab" id="tab-contacts">
+        <div class="admin-tab-header">
+          <h1>Section Contact</h1>
+          <button class="btn-primary" id="btnSaveContacts">Enregistrer</button>
+        </div>
+        <div class="info-form">
+          <div class="form-field form-field-full">
+            <label>Texte Discord</label>
+            <textarea id="ctDiscord" rows="3">Rejoignez notre serveur Discord pour toute demande, acquisition ou information.</textarea>
+          </div>
+          <div class="form-field form-field-full">
+            <label>Texte En jeu</label>
+            <textarea id="ctIngame" rows="3">Appelez-nous directement en jeu ou rendez-vous sur place à Paleto Bay.</textarea>
+          </div>
+          <div class="form-field form-field-full">
+            <label>Texte Recrutement</label>
+            <textarea id="ctRecrutement" rows="3">Vous souhaitez rejoindre l'équipe PDM ? Contactez-nous via Discord.</textarea>
+          </div>
+          <p class="form-saved" id="contactsSaved" style="display:none">✓ Contacts sauvegardés</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
